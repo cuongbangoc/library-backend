@@ -14,6 +14,7 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
+COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
 
 # Tạo thư mục uploads để mount volume lưu ảnh
